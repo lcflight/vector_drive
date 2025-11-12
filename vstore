@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Simple wrapper for vector CLI
+
+# Get the directory where this script is located
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Use the virtual environment's Python if it exists, otherwise use system Python
+if [ -f "$SCRIPT_DIR/venv/bin/python" ]; then
+    PYTHON="$SCRIPT_DIR/venv/bin/python"
+else
+    PYTHON="python3"
+fi
+
+# Run the vector CLI with all arguments
+exec "$PYTHON" "$SCRIPT_DIR/vector_cli.py" "$@"
+

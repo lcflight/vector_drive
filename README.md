@@ -1,6 +1,23 @@
-# OpenAI Vector Store CLI
+# OpenAI Vector Store
 
-A command-line tool for storing and searching text vectors using OpenAI's embedding API and a local file-based vector store.
+A Python package and CLI tool for storing and searching text vectors using OpenAI's embedding API and a local file-based vector store.
+
+## Project Structure
+
+```
+vector-test/
+├── src/
+│   └── vector_store/          # Main package
+│       ├── __init__.py        # Package exports
+│       ├── store.py           # VectorStore class
+│       ├── embeddings.py      # OpenAI embedding functions
+│       ├── cli.py             # CLI interface
+│       └── cli_entry.py       # CLI entry point
+├── vector_db/                 # Vector database storage
+├── data_stored/               # Stored data files
+├── vstore                     # CLI wrapper script
+└── requirements.txt
+```
 
 ## Features
 
@@ -45,8 +62,6 @@ vstore search "query"
 ### Store a vector
 ```bash
 ./vstore store "This is some text to store"
-# or
-python vector_cli.py store "This is some text to store"
 ```
 
 ### Store multiple vectors from a file
@@ -73,16 +88,35 @@ python vector_cli.py store "This is some text to store"
 ./vstore search "Find similar text" --top-k 5
 # or using the short form
 ./vstore search "Find similar text" -k 20
-# or
-python vector_cli.py search "Find similar text" --top-k 5
 ```
 
 ### Remove a vector by ID
 ```bash
 # Remove a vector using its ID (shown in search results)
 ./vstore remove "123e4567-e89b-12d3-a456-426614174000"
-# or
-python vector_cli.py remove "123e4567-e89b-12d3-a456-426614174000"
+```
+
+## Using as a Python Module
+
+The package can be imported and used in other Python applications:
+
+```python
+from vector_store import VectorStore, get_embedding
+
+# Initialize the vector store
+store = VectorStore(persist_directory="./vector_db")
+
+# Get an embedding
+vector = get_embedding("Some text to vectorize")
+
+# Store a vector
+vector_id = store.store_vector("Some text to vectorize", vector, metadata={"source": "example"})
+
+# Search for similar vectors
+results = store.search_vectors(vector, top_k=5)
+
+# Delete a vector
+store.delete_vector(vector_id)
 ```
 
 ## How it works

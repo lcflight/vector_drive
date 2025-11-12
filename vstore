@@ -11,6 +11,7 @@ else
     PYTHON="python3"
 fi
 
-# Run the vector CLI with all arguments
-exec "$PYTHON" "$SCRIPT_DIR/vector_cli.py" "$@"
+# Add src directory to PYTHONPATH and run the CLI entry point
+export PYTHONPATH="$SCRIPT_DIR/src:$PYTHONPATH"
+exec "$PYTHON" "$SCRIPT_DIR/src/vector_store/cli_entry.py" "$@"
 

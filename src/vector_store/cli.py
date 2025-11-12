@@ -3,8 +3,8 @@
 import click
 import json
 from pathlib import Path
-from embeddings import get_embedding
-from vector_store import VectorStore
+from .embeddings import get_embedding
+from .store import VectorStore
 
 
 @click.group()
